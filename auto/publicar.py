@@ -34,6 +34,11 @@ def wait(cid):
     raise SystemExit("ERRO: container demorou demais")
 def main():
     if not TOKEN: raise SystemExit("ERRO: IG_TOKEN ausente")
+    if sys.argv[1]=="--story":
+        name=sys.argv[2]; ig=ig_user()
+        cid=call("POST",f"/{ig}/media",image_url=f"{BASE}/stories/{name}.jpg",media_type="STORIES")["id"]
+        wait(cid); mid=call("POST",f"/{ig}/media_publish",creation_id=cid)["id"]
+        print("STORY PUBLICADO:",name,mid); return
     if sys.argv[1]=="--teste":
         print("OK conta IG:",ig_user()); return
     pid=sys.argv[1]; posts={p["id"]:p for p in json.load(open(os.path.join(HERE,"posts.json")))}
