@@ -41,6 +41,11 @@ def main():
     log=json.load(open(logf)) if os.path.exists(logf) else {}
     if pid in log: print("JÁ PUBLICADO:",log[pid]); return
     ig=ig_user()
+    first=p["legenda"].strip().splitlines()[0].strip()
+    rec=call("GET",f"/{ig}/media",fields="caption,permalink,timestamp",limit="12").get("data",[])
+    for m in rec:
+        if (m.get("caption") or "").strip().startswith(first):
+            print("JÁ ESTÁ NO PERFIL, nada feito:",m.get("permalink")); return
     urls=[f"{BASE}/{pid}/{i:02d}.jpg" for i in range(1,p["n"]+1)]
     if len(urls)==1:
         cid=call("POST",f"/{ig}/media",image_url=urls[0],caption=p["legenda"])["id"]
